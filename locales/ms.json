@@ -65,6 +65,12 @@
     "range7d": "7 hari lepas",
     "empty": "Tiada data sejarah lagi."
   },
+  "environment": {
+    "title": "Suhu & kelembapan",
+    "temperature": "Suhu",
+    "humidity": "Kelembapan",
+    "empty": "Tiada data lagi."
+  },
   "airQuality": {
     "title": "Kualiti Udara Dalaman",
     "excellent": "Cemerlang",

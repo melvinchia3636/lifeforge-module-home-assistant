@@ -65,6 +65,12 @@
     "range7d": "過去 7 天",
     "empty": "暫無歷史資料。"
   },
+  "environment": {
+    "title": "溫度與濕度",
+    "temperature": "溫度",
+    "humidity": "濕度",
+    "empty": "暫無資料。"
+  },
   "airQuality": {
     "title": "室內空氣品質",
     "excellent": "極佳",

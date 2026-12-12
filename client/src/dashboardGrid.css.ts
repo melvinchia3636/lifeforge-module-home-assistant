@@ -9,6 +9,7 @@ export const dashboardGrid = style({
   gridTemplateAreas: `
     "airQuality"
     "history"
+    "environment"
     "controls"
     "status"
   `,
@@ -20,6 +21,7 @@ export const dashboardGrid = style({
         "airQuality controls"
         "airQuality status"
         "history history"
+        "environment environment"
       `
     }
   }

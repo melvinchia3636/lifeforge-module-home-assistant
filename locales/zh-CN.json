@@ -65,6 +65,12 @@
     "range7d": "过去 7 天",
     "empty": "暂无历史数据。"
   },
+  "environment": {
+    "title": "温度与湿度",
+    "temperature": "温度",
+    "humidity": "湿度",
+    "empty": "暂无数据。"
+  },
   "airQuality": {
     "title": "室内空气质量",
     "excellent": "极佳",

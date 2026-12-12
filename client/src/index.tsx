@@ -20,6 +20,7 @@ import { PurifierProvider } from './providers/PurifierProvider'
 import { AirQualityMetricsSection } from './sections/AirQualityMetricsSection'
 import { AirQualitySection } from './sections/AirQualitySection'
 import { ControlsSection } from './sections/ControlsSection'
+import { EnvironmentSection } from './sections/EnvironmentSection'
 import { HistorySection } from './sections/HistorySection'
 import { ModeSection } from './sections/ModeSection'
 import { PowerSection } from './sections/PowerSection'
@@ -75,6 +76,7 @@ function HomeAssistant() {
                 <ControlsSection />
                 <StatusSection />
                 <HistorySection />
+                <EnvironmentSection />
               </Grid>
             </PurifierProvider>
           ) : (
