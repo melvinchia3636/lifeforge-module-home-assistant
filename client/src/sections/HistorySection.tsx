@@ -22,6 +22,7 @@ import {
   Flex,
   Listbox,
   ListboxOption,
+  SectionHeader,
   Stack,
   Text,
   usePersonalization,
@@ -107,20 +108,7 @@ export function HistorySection() {
 
   return (
     <Stack gap="sm" gridArea="history" minWidth="0">
-      <Flex align="center" gap="sm" pl="md" position="relative">
-        <Box
-          bg="custom-500"
-          bottom="0"
-          left="0"
-          position="absolute"
-          r="full"
-          top="0"
-          width="0.25rem"
-        />
-        <Text as="h2" size="lg" weight="semibold">
-          {t('chart.title')}
-        </Text>
-      </Flex>
+      <SectionHeader title={t('chart.title')} />
       <Listbox
         minWidth="10em"
         my="sm"

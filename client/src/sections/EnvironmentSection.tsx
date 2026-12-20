@@ -22,6 +22,7 @@ import {
   Flex,
   Listbox,
   ListboxOption,
+  SectionHeader,
   Stack,
   Text,
   usePersonalization,
@@ -30,8 +31,6 @@ import {
 
 import { forgeAPI } from '@/manifest'
 import { formatNumber } from '@/utils/format'
-
-import { SectionHeader } from '../components/SectionHeader'
 
 type Range = '6h' | '24h' | '7d'
 type History = InferOutput<typeof forgeAPI.history.get>
