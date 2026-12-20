@@ -2,22 +2,16 @@ import dayjs from 'dayjs'
 
 import { useModuleTranslation } from '@lifeforge/localization'
 import {
-  Card,
   COLORS,
-  colorWithOpacity,
-  Flex,
-  Icon,
+  MetadataRow,
+  MetadataSection,
   Stack,
-  surface,
   TagChip,
-  Text,
-  WithDivide
+  Text
 } from '@lifeforge/ui'
 
 import { usePurifier } from '@/providers/PurifierProvider'
 import { formatNumber } from '@/utils/format'
-
-import { SectionHeader } from '../components/SectionHeader'
 
 export function StatusSection() {
   const { t } = useModuleTranslation()
@@ -42,17 +36,13 @@ export function StatusSection() {
       key: 'airQuality',
       icon: 'tabler:leaf',
       value: (
-        <Text weight="medium">
-          {stats.air_quality ?? t('status.unknown')}
-        </Text>
+        <Text weight="medium">{stats.air_quality ?? t('status.unknown')}</Text>
       )
     },
     {
       key: 'filterLife',
       icon: 'tabler:filter',
-      value: (
-        <Text weight="medium">{formatNumber(stats.filter_life)}%</Text>
-      )
+      value: <Text weight="medium">{formatNumber(stats.filter_life)}%</Text>
     },
     {
       key: 'motorRpm',
@@ -72,50 +62,17 @@ export function StatusSection() {
 
   return (
     <Stack gap="sm" gridArea="status" height="100%" minWidth="0">
-      <SectionHeader title={t('status.title')} />
-      <Card
-        bg={surface.light}
+      <MetadataSection
+        cardProps={{ flex: '1' }}
         flex="1"
-        gap="none"
-        overflow="hidden"
-        p="none"
-        width="100%"
+        title={t('status.title')}
       >
         {rows.map(({ key, icon, value }) => (
-          <WithDivide
-            key={key}
-            color={{
-              base: 'bg-200',
-              dark: colorWithOpacity('bg-700', '30%')
-            }}
-          >
-            <Flex
-              align={{ base: 'start', sm: 'center' }}
-              direction={{ base: 'column', sm: 'row' }}
-              gap={{ base: 'xs', sm: 'xl' }}
-              justify="between"
-              minWidth="0"
-              p="md"
-              width="100%"
-            >
-              <Flex align="center" flexShrink="0" gap="sm" minWidth="0">
-                <Icon color="muted" icon={icon} />
-                <Text as="h3" color="muted" weight="medium">
-                  {t(`stats.${key}`)}
-                </Text>
-              </Flex>
-              <Flex
-                align={{ base: 'start', sm: 'center' }}
-                flex="1"
-                justify={{ sm: 'end' }}
-                minWidth="0"
-              >
-                {value}
-              </Flex>
-            </Flex>
-          </WithDivide>
+          <MetadataRow key={key} icon={icon} label={t(`stats.${key}`)}>
+            {value}
+          </MetadataRow>
         ))}
-      </Card>
+      </MetadataSection>
       <Text color="muted" size="sm">
         * {t('status.description')}
       </Text>
