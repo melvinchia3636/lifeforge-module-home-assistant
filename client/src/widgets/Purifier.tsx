@@ -16,7 +16,7 @@ import { PurifierProvider } from '@/providers/PurifierProvider'
 import { AirQualityMetricsSection } from '@/sections/AirQualityMetricsSection'
 import { AirQualitySection } from '@/sections/AirQualitySection'
 
-const MODULE_ROUTE = '/melvinchia3636--home-assistant'
+const MODULE_ROUTE = '/melvinchia3636___home_assistant'
 
 function EmptyWidget({ description }: { description: string }) {
   const { t } = useModuleTranslation()
