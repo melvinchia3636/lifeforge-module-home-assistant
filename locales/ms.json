@@ -1,16 +1,29 @@
 {
   "title": "Home Assistant",
-  "description": "Pantau dan kawal penulen udara Mijia anda melalui Home Assistant.",
+  "description": "Pantau dan kawal peranti Home Assistant anda.",
+  "subsections": {
+    "airPurifier": {
+      "title": "Penulen Udara",
+      "description": "Pantau dan kawal penulen udara Mijia anda melalui Home Assistant."
+    },
+    "roomSwitch": {
+      "title": "Suis Bilik",
+      "description": "Kawal setiap saluran dan lampu latar suis bilik anda."
+    }
+  },
   "buttons": {
     "configure": "Konfigur",
     "testConnection": "Uji sambungan",
-    "save": "Simpan"
+    "save": "Simpan",
+    "renameChannels": "Konfigur saluran"
   },
   "inputs": {
-    "baseUrl": "URL Home Assistant"
+    "baseUrl": "URL Home Assistant",
+    "icon": "Ikon"
   },
   "modals": {
-    "configure": "Sambung Home Assistant"
+    "configure": "Sambung Home Assistant",
+    "renameChannels": "Konfigur saluran suis"
   },
   "messages": {
     "testSuccess": "Disambungkan ke {{name}} ({{version}}).",
@@ -83,6 +96,15 @@
   "power": {
     "on": "Hidup",
     "off": "Mati"
+  },
+  "roomSwitch": {
+    "channels": {
+      "switch_1": "Suis 1",
+      "switch_2": "Suis 2",
+      "switch_3": "Suis 3",
+      "switch_4": "Suis 4"
+    },
+    "backlight": "Lampu latar"
   },
   "widgets": {
     "homeAssistantPurifier": {

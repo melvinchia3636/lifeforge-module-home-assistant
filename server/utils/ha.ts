@@ -13,6 +13,14 @@ export interface HaHistoryEntry {
   last_updated?: string
 }
 
+export interface HaEntityRegistryEntry {
+  entity_id: string
+  name: string | null
+  icon: string | null
+  original_name?: string | null
+  original_icon?: string | null
+}
+
 export class HomeAssistantError extends Error {
   constructor(
     message: string,
@@ -112,4 +120,234 @@ export async function haFetch<T>(
   } finally {
     clearTimeout(timeout)
   }
+}
+
+type HaWebSocketCall = <R = unknown>(
+  type: string,
+  data?: Record<string, unknown>
+) => Promise<R>
+
+interface HaWebSocketResultMessage {
+  id: number
+  type: 'result'
+  success: boolean
+  result?: unknown
+  error?: {
+    code: string
+    message: string
+  }
+}
+
+interface HaWebSocketEventMessage {
+  type: 'auth_required' | 'auth_ok' | 'auth_invalid'
+  message?: string
+}
+
+function haWebSocketSession<T>(
+  baseUrl: string,
+  token: string,
+  callback: (call: HaWebSocketCall) => Promise<T>
+): Promise<T> {
+  const wsUrl = new URL(
+    '/api/websocket',
+    baseUrl.replace(/^http/, 'ws')
+  ).toString()
+
+  return new Promise<T>((resolve, reject) => {
+    const socket = new WebSocket(wsUrl)
+    const pending = new Map<
+      number,
+      {
+        resolve: (value: unknown) => void
+        reject: (error: Error) => void
+      }
+    >()
+
+    let nextId = 1
+    let settled = false
+
+    const timeout = setTimeout(() => {
+      fail(new HomeAssistantError('The Home Assistant request timed out.', 504))
+    }, 8000)
+
+    function closeSocket() {
+      if (
+        socket.readyState === WebSocket.OPEN ||
+        socket.readyState === WebSocket.CONNECTING
+      ) {
+        socket.close()
+      }
+    }
+
+    function fail(error: Error) {
+      if (settled) {
+        return
+      }
+
+      settled = true
+      clearTimeout(timeout)
+
+      for (const entry of pending.values()) {
+        entry.reject(error)
+      }
+
+      pending.clear()
+      closeSocket()
+      reject(error)
+    }
+
+    function succeed(value: T) {
+      if (settled) {
+        return
+      }
+
+      settled = true
+      clearTimeout(timeout)
+      pending.clear()
+      closeSocket()
+      resolve(value)
+    }
+
+    const call: HaWebSocketCall = <R = unknown>(
+      type: string,
+      data: Record<string, unknown> = {}
+    ) =>
+      new Promise<R>((resolveCommand, rejectCommand) => {
+        if (settled || socket.readyState !== WebSocket.OPEN) {
+          rejectCommand(
+            new HomeAssistantError(
+              'Unable to reach Home Assistant. Check the base URL and network.',
+              502
+            )
+          )
+          return
+        }
+
+        const id = nextId++
+        pending.set(id, {
+          resolve: value => resolveCommand(value as R),
+          reject: rejectCommand
+        })
+
+        socket.send(JSON.stringify({ id, type, ...data }))
+      })
+
+    socket.addEventListener('message', async event => {
+      if (settled) {
+        return
+      }
+
+      const text =
+        typeof event.data === 'string'
+          ? event.data
+          : event.data instanceof Blob
+            ? await event.data.text()
+            : String(event.data)
+
+      let message: HaWebSocketResultMessage | HaWebSocketEventMessage
+
+      try {
+        message = JSON.parse(text) as
+          | HaWebSocketResultMessage
+          | HaWebSocketEventMessage
+      } catch {
+        return
+      }
+
+      if (message.type === 'auth_required') {
+        socket.send(JSON.stringify({ type: 'auth', access_token: token }))
+        return
+      }
+
+      if (message.type === 'auth_invalid') {
+        fail(
+          new HomeAssistantError(
+            'Home Assistant rejected the API token.',
+            403
+          )
+        )
+        return
+      }
+
+      if (message.type === 'auth_ok') {
+        Promise.resolve(callback(call)).then(succeed).catch(fail)
+        return
+      }
+
+      if (message.type !== 'result') {
+        return
+      }
+
+      const entry = pending.get(message.id)
+
+      if (!entry) {
+        return
+      }
+
+      pending.delete(message.id)
+
+      if (message.success) {
+        entry.resolve(message.result)
+      } else {
+        entry.reject(
+          new HomeAssistantError(
+            message.error?.message ?? 'Home Assistant request failed.',
+            400
+          )
+        )
+      }
+    })
+
+    socket.addEventListener('error', () => {
+      fail(
+        new HomeAssistantError(
+          'Unable to reach Home Assistant. Check the base URL and network.',
+          502
+        )
+      )
+    })
+
+    socket.addEventListener('close', () => {
+      if (!settled) {
+        fail(
+          new HomeAssistantError(
+            'Unable to reach Home Assistant. Check the base URL and network.',
+            502
+          )
+        )
+      }
+    })
+  })
+}
+
+export async function haGetEntityRegistryEntries(
+  baseUrl: string,
+  token: string,
+  entityIds: string[]
+): Promise<Record<string, HaEntityRegistryEntry | null>> {
+  return haWebSocketSession<Record<string, HaEntityRegistryEntry | null>>(
+    baseUrl,
+    token,
+    call =>
+      call('config/entity_registry/get_entries', {
+        entity_ids: entityIds
+      })
+  )
+}
+
+export async function haUpdateEntityRegistryEntry(
+  baseUrl: string,
+  token: string,
+  entityId: string,
+  fields: {
+    name?: string
+    icon?: string
+  }
+): Promise<void> {
+  await haWebSocketSession(baseUrl, token, call =>
+    call('config/entity_registry/update', {
+      entity_id: entityId,
+      ...fields
+    })
+  )
 }

@@ -1,4 +1,5 @@
 export type EndpointControlCall_OutputNO_CONTENT = void;
+export type EndpointRoomSwitchControl_OutputNO_CONTENT = void;
 
 export interface Contract {
   settings: {
@@ -15,6 +16,11 @@ export interface Contract {
   control: {
     call: EndpointControlCall;
   };
+  roomSwitch: {
+    control: EndpointRoomSwitchControl;
+    get: EndpointRoomSwitchGet;
+    saveLabels: EndpointRoomSwitchSaveLabels;
+  };
 }
 export interface EndpointSettingsGet {
   method: "get";
@@ -28,8 +34,6 @@ export interface EndpointSettingsGet_OutputOK {
   settings: {
     id: string;
     base_url: string;
-    created: string;
-    updated: string;
   } | null;
 }
 export interface EndpointSettingsSave {
@@ -48,8 +52,6 @@ export interface EndpointSettingsSave_InputBody {
 export interface EndpointSettingsSave_OutputOK {
   id: string;
   base_url: string;
-  created: string;
-  updated: string;
 }
 export interface EndpointSettingsTest {
   method: "get";
@@ -153,4 +155,80 @@ export interface EndpointControlCall_InputBody {
     | "buzzer_on"
     | "buzzer_off";
   value?: string;
+}
+export interface EndpointRoomSwitchControl {
+  method: "post";
+  input: {
+    body?: EndpointRoomSwitchControl_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointRoomSwitchControl_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointRoomSwitchControl_InputBody {
+  channel: "switch_1" | "switch_2" | "switch_3" | "switch_4" | "backlight";
+  state: boolean;
+}
+export interface EndpointRoomSwitchGet {
+  method: "get";
+  input: {};
+  output: {
+    OK: EndpointRoomSwitchGet_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointRoomSwitchGet_OutputOK {
+  switch_1: boolean | null;
+  switch_2: boolean | null;
+  switch_3: boolean | null;
+  switch_4: boolean | null;
+  backlight: boolean | null;
+  labels: {
+    switch_1: string | null;
+    switch_2: string | null;
+    switch_3: string | null;
+    switch_4: string | null;
+  };
+  icons: {
+    switch_1: string | null;
+    switch_2: string | null;
+    switch_3: string | null;
+    switch_4: string | null;
+  };
+  updated_at: string;
+}
+export interface EndpointRoomSwitchSaveLabels {
+  method: "post";
+  input: {
+    body?: EndpointRoomSwitchSaveLabels_InputBody;
+  };
+  output: {
+    OK: EndpointRoomSwitchSaveLabels_OutputOK;
+  };
+  media: null;
+}
+export interface EndpointRoomSwitchSaveLabels_InputBody {
+  switch_1: string;
+  switch_2: string;
+  switch_3: string;
+  switch_4: string;
+  switch_1_icon: string;
+  switch_2_icon: string;
+  switch_3_icon: string;
+  switch_4_icon: string;
+}
+export interface EndpointRoomSwitchSaveLabels_OutputOK {
+  labels: {
+    switch_1: string | null;
+    switch_2: string | null;
+    switch_3: string | null;
+    switch_4: string | null;
+  };
+  icons: {
+    switch_1: string | null;
+    switch_2: string | null;
+    switch_3: string | null;
+    switch_4: string | null;
+  };
 }

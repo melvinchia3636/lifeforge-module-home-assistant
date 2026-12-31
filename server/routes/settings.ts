@@ -48,7 +48,7 @@ export const save = forge
     }
 
     const existing = await db.query.settings.findFirst()
-    const values = { base_url: baseUrl, updated: new Date() }
+    const values = { base_url: baseUrl }
 
     if (existing) {
       const [updated] = await db

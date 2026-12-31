@@ -8,7 +8,7 @@
   "version": "0.0.8",
   "type": "module",
   "author": "Melvin Chia <melvinchia623600@gmail.com>",
-  "description": "Monitor and control the Mijia air purifier through Home Assistant.",
+  "description": "Monitor and control your Home Assistant devices.",
   "scripts": {
     "typecheck": "pnpm run typecheck:client && pnpm run typecheck:server",
     "typecheck:client": "cd client && tsc",

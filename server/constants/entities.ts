@@ -49,6 +49,33 @@ export const CONTROL_ACTIONS = [
 
 export type ControlAction = (typeof CONTROL_ACTIONS)[number]
 
+export const ROOM_SWITCH_CHANNELS = [
+  'switch_1',
+  'switch_2',
+  'switch_3',
+  'switch_4'
+] as const
+
+export type RoomSwitchChannel = (typeof ROOM_SWITCH_CHANNELS)[number]
+
+export const ROOM_SWITCH_BACKLIGHT = 'backlight' as const
+
+export const ROOM_SWITCH_CONTROL_CHANNELS = [
+  ...ROOM_SWITCH_CHANNELS,
+  ROOM_SWITCH_BACKLIGHT
+] as const
+
+export type RoomSwitchControlChannel =
+  (typeof ROOM_SWITCH_CONTROL_CHANNELS)[number]
+
+export const ROOM_SWITCH_ENTITIES = {
+  switch_1: 'switch.my_room_switch_switch_1',
+  switch_2: 'switch.my_room_switch_switch_2',
+  switch_3: 'switch.my_room_switch_switch_3',
+  switch_4: 'switch.my_room_switch_switch_4',
+  backlight: 'light.my_room_switch_backlight'
+} as const
+
 export const MANUAL_FAN_LEVEL_OPTIONS = [
   '1-3',
   '3-6',

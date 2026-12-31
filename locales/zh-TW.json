@@ -1,16 +1,29 @@
 {
   "title": "Home Assistant",
-  "description": "透過 Home Assistant 監控和控制你的米家空氣淨化器。",
+  "description": "監控和控制你的 Home Assistant 裝置。"
+  "subsections": {
+    "airPurifier": {
+      "title": "空氣淨化器",
+      "description": "透過 Home Assistant 監控和控制你的米家空氣淨化器。"
+    },
+    "roomSwitch": {
+      "title": "房間開關",
+      "description": "控制房間開關的各個通道和背光。"
+    }
+  },
   "buttons": {
     "configure": "設定",
     "testConnection": "測試連線",
-    "save": "儲存"
+    "save": "儲存",
+    "renameChannels": "設定通道"
   },
   "inputs": {
-    "baseUrl": "Home Assistant 網址"
+    "baseUrl": "Home Assistant 網址",
+    "icon": "圖示"
   },
   "modals": {
-    "configure": "連接 Home Assistant"
+    "configure": "連接 Home Assistant",
+    "renameChannels": "設定開關通道"
   },
   "messages": {
     "testSuccess": "已連接到 {{name}}（{{version}}）。",
@@ -83,6 +96,15 @@
   "power": {
     "on": "開啟",
     "off": "關閉"
+  },
+  "roomSwitch": {
+    "channels": {
+      "switch_1": "開關 1",
+      "switch_2": "開關 2",
+      "switch_3": "開關 3",
+      "switch_4": "開關 4"
+    },
+    "backlight": "背光"
   },
   "widgets": {
     "homeAssistantPurifier": {

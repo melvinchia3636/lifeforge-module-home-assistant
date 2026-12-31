@@ -1,16 +1,29 @@
 {
   "title": "Home Assistant",
-  "description": "Monitor and control your Mijia air purifier through Home Assistant.",
+  "description": "Monitor and control your Home Assistant devices.",
+  "subsections": {
+    "airPurifier": {
+      "title": "Air Purifier",
+      "description": "Monitor and control your Mijia air purifier through Home Assistant."
+    },
+    "roomSwitch": {
+      "title": "Room Switch",
+      "description": "Control each channel and the backlight of your room switch."
+    }
+  },
   "buttons": {
     "configure": "Configure",
     "testConnection": "Test connection",
-    "save": "Save"
+    "save": "Save",
+    "renameChannels": "Configure channels"
   },
   "inputs": {
-    "baseUrl": "Home Assistant URL"
+    "baseUrl": "Home Assistant URL",
+    "icon": "Icon"
   },
   "modals": {
-    "configure": "Connect Home Assistant"
+    "configure": "Connect Home Assistant",
+    "renameChannels": "Configure switch channels"
   },
   "messages": {
     "testSuccess": "Connected to {{name}} ({{version}}).",
@@ -83,6 +96,15 @@
   "power": {
     "on": "On",
     "off": "Off"
+  },
+  "roomSwitch": {
+    "channels": {
+      "switch_1": "Switch 1",
+      "switch_2": "Switch 2",
+      "switch_3": "Switch 3",
+      "switch_4": "Switch 4"
+    },
+    "backlight": "Backlight"
   },
   "widgets": {
     "homeAssistantPurifier": {
