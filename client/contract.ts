@@ -185,16 +185,16 @@ export interface EndpointRoomSwitchGet_OutputOK {
   switch_4: boolean | null;
   backlight: boolean | null;
   labels: {
-    switch_1: string | null;
-    switch_2: string | null;
-    switch_3: string | null;
-    switch_4: string | null;
+    switch_1: string;
+    switch_2: string;
+    switch_3: string;
+    switch_4: string;
   };
   icons: {
-    switch_1: string | null;
-    switch_2: string | null;
-    switch_3: string | null;
-    switch_4: string | null;
+    switch_1: string;
+    switch_2: string;
+    switch_3: string;
+    switch_4: string;
   };
   updated_at: string;
 }
@@ -220,15 +220,15 @@ export interface EndpointRoomSwitchSaveLabels_InputBody {
 }
 export interface EndpointRoomSwitchSaveLabels_OutputOK {
   labels: {
-    switch_1: string | null;
-    switch_2: string | null;
-    switch_3: string | null;
-    switch_4: string | null;
+    switch_1: string;
+    switch_2: string;
+    switch_3: string;
+    switch_4: string;
   };
   icons: {
-    switch_1: string | null;
-    switch_2: string | null;
-    switch_3: string | null;
-    switch_4: string | null;
+    switch_1: string;
+    switch_2: string;
+    switch_3: string;
+    switch_4: string;
   };
 }

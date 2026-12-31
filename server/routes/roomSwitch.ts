@@ -18,18 +18,27 @@ import {
 import { toBoolean } from '../utils/normalize'
 
 const labelsDto = z.object({
-  switch_1: z.string().nullable(),
-  switch_2: z.string().nullable(),
-  switch_3: z.string().nullable(),
-  switch_4: z.string().nullable()
+  switch_1: z.string(),
+  switch_2: z.string(),
+  switch_3: z.string(),
+  switch_4: z.string()
 })
 
 const iconsDto = z.object({
-  switch_1: z.string().nullable(),
-  switch_2: z.string().nullable(),
-  switch_3: z.string().nullable(),
-  switch_4: z.string().nullable()
+  switch_1: z.string(),
+  switch_2: z.string(),
+  switch_3: z.string(),
+  switch_4: z.string()
 })
+
+const DEFAULT_CHANNEL_ICON = 'tabler:power'
+
+const DEFAULT_CHANNEL_LABELS = {
+  switch_1: 'Switch 1',
+  switch_2: 'Switch 2',
+  switch_3: 'Switch 3',
+  switch_4: 'Switch 4'
+} as const
 
 const roomSwitchDto = z.object({
   switch_1: z.boolean().nullable(),
@@ -42,15 +51,41 @@ const roomSwitchDto = z.object({
   updated_at: z.string()
 })
 
-function readRegistryField(
-  entries: Record<string, HaEntityRegistryEntry | null>,
-  field: 'name' | 'icon'
+function readRegistryLabels(
+  entries: Record<string, HaEntityRegistryEntry | null>
 ) {
   return {
-    switch_1: entries[ROOM_SWITCH_ENTITIES.switch_1]?.[field]?.trim() || null,
-    switch_2: entries[ROOM_SWITCH_ENTITIES.switch_2]?.[field]?.trim() || null,
-    switch_3: entries[ROOM_SWITCH_ENTITIES.switch_3]?.[field]?.trim() || null,
-    switch_4: entries[ROOM_SWITCH_ENTITIES.switch_4]?.[field]?.trim() || null
+    switch_1:
+      entries[ROOM_SWITCH_ENTITIES.switch_1]?.name?.trim() ||
+      DEFAULT_CHANNEL_LABELS.switch_1,
+    switch_2:
+      entries[ROOM_SWITCH_ENTITIES.switch_2]?.name?.trim() ||
+      DEFAULT_CHANNEL_LABELS.switch_2,
+    switch_3:
+      entries[ROOM_SWITCH_ENTITIES.switch_3]?.name?.trim() ||
+      DEFAULT_CHANNEL_LABELS.switch_3,
+    switch_4:
+      entries[ROOM_SWITCH_ENTITIES.switch_4]?.name?.trim() ||
+      DEFAULT_CHANNEL_LABELS.switch_4
+  }
+}
+
+function readRegistryIcons(
+  entries: Record<string, HaEntityRegistryEntry | null>
+) {
+  return {
+    switch_1:
+      entries[ROOM_SWITCH_ENTITIES.switch_1]?.icon?.trim() ||
+      DEFAULT_CHANNEL_ICON,
+    switch_2:
+      entries[ROOM_SWITCH_ENTITIES.switch_2]?.icon?.trim() ||
+      DEFAULT_CHANNEL_ICON,
+    switch_3:
+      entries[ROOM_SWITCH_ENTITIES.switch_3]?.icon?.trim() ||
+      DEFAULT_CHANNEL_ICON,
+    switch_4:
+      entries[ROOM_SWITCH_ENTITIES.switch_4]?.icon?.trim() ||
+      DEFAULT_CHANNEL_ICON
   }
 }
 
@@ -111,8 +146,8 @@ export const get = forge
           backlight: toBoolean(
             stateMap.get(ROOM_SWITCH_ENTITIES.backlight)
           ),
-          labels: readRegistryField(registryEntries, 'name'),
-          icons: readRegistryField(registryEntries, 'icon'),
+          labels: readRegistryLabels(registryEntries),
+          icons: readRegistryIcons(registryEntries),
           updated_at: new Date().toISOString()
         })
       } catch (error) {
