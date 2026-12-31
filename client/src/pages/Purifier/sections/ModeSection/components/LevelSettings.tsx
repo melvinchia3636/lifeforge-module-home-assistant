@@ -1,8 +1,8 @@
 import { useModuleTranslation } from '@lifeforge/localization'
 import { Flex, OptionsColumn, surface } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
-import { levelToPercentage, percentageToLevel } from '@/utils/fan'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
+import { levelToPercentage, percentageToLevel } from '@/pages/Purifier/utils/fan'
 
 import { CircleButton } from './CircleButton'
 import { WaveIcon } from './WaveIcon'

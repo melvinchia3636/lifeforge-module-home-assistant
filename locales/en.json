@@ -97,15 +97,6 @@
     "on": "On",
     "off": "Off"
   },
-  "roomSwitch": {
-    "channels": {
-      "switch_1": "Switch 1",
-      "switch_2": "Switch 2",
-      "switch_3": "Switch 3",
-      "switch_4": "Switch 4"
-    },
-    "backlight": "Backlight"
-  },
   "widgets": {
     "homeAssistantPurifier": {
       "title": "Air Purifier",

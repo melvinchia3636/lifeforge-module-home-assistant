@@ -3,7 +3,7 @@ import { type ReactNode } from 'react'
 import { useModuleTranslation } from '@lifeforge/localization'
 import { Flex, Icon, OptionsColumn, Text, surface } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
 
 import { CircleButton } from './CircleButton'
 import { WaveIcon } from './WaveIcon'

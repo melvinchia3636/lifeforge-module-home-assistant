@@ -6,7 +6,7 @@ import { useForgeMutation } from '@lifeforge/api'
 import { WithQuery } from '@lifeforge/ui'
 
 import { forgeAPI } from '@/manifest'
-import { getPm25Status } from '@/utils/aqi'
+import { getPm25Status } from '@/pages/Purifier/utils/aqi'
 
 export type Stats = InferOutput<typeof forgeAPI.stats.get>
 
@@ -33,10 +33,6 @@ export function PurifierProvider({ children }: { children: ReactNode }) {
     queryKey: forgeAPI.stats.key
   })
 
-  function handleControl(action: ControlAction, value?: string) {
-    controlMutation.mutate({ action, value })
-  }
-
   return (
     <WithQuery query={statsQuery}>
       {(stats: Stats) => (
@@ -45,7 +41,8 @@ export function PurifierProvider({ children }: { children: ReactNode }) {
             stats,
             pm25Status: getPm25Status(stats.pm25),
             pending: controlMutation.isPending,
-            onControl: handleControl
+            onControl: (action, value) =>
+              controlMutation.mutate({ action, value })
           }}
         >
           {children}

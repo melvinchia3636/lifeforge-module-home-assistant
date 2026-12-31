@@ -1,4 +1,4 @@
-import type { FanLevel } from '@/utils/fan'
+import type { FanLevel } from '@/pages/Purifier/utils/fan'
 
 const WAVE_LEVELS: Record<FanLevel, number[]> = {
   1: [12],

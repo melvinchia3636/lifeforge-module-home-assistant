@@ -1,8 +1,8 @@
 import { useModuleTranslation } from '@lifeforge/localization'
 import { Flex, Icon, Text } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
-import { formatNumber } from '@/utils/format'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
+import { formatNumber } from '@/pages/Purifier/utils/format'
 
 export function AirQualityReadout({ compact = false }: { compact?: boolean }) {
   const { t } = useModuleTranslation()

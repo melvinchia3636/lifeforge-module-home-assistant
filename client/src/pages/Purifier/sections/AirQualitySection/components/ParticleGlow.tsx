@@ -9,7 +9,7 @@ import {
 
 import { Box } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
 
 import { particle } from '../particles.css'
 

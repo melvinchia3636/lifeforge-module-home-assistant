@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useModuleTranslation } from '@lifeforge/localization'
 import { Box, OptionsColumn, SliderInput, surface } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
 
 export function ManualFanLevel() {
   const { t } = useModuleTranslation()

@@ -10,8 +10,8 @@ import {
   Text
 } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
-import { formatNumber } from '@/utils/format'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
+import { formatNumber } from '@/pages/Purifier/utils/format'
 
 export function StatusSection() {
   const { t } = useModuleTranslation()

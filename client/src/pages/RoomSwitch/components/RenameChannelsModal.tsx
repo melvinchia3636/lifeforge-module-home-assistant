@@ -7,7 +7,7 @@ import { useForgeMutation } from '@lifeforge/api'
 import { useModuleTranslation } from '@lifeforge/localization'
 import { FormModal, Grid, IconField, TextField } from '@lifeforge/ui'
 
-import type { RoomSwitchChannel } from '@/providers/RoomSwitchProvider'
+import type { RoomSwitchChannel } from '../contexts/RoomSwitchProvider'
 import { forgeAPI } from '@/manifest'
 
 const MODULE_NAMESPACE = 'apps.melvinchia3636--home-assistant'
@@ -28,12 +28,12 @@ type ChannelIcons = Record<RoomSwitchChannel, string>
 
 const CHANNELS: Array<{
   key: RoomSwitchChannel
-  labelKey: string
+  label: string
 }> = [
-  { key: 'switch_1', labelKey: 'roomSwitch.channels.switch_1' },
-  { key: 'switch_2', labelKey: 'roomSwitch.channels.switch_2' },
-  { key: 'switch_3', labelKey: 'roomSwitch.channels.switch_3' },
-  { key: 'switch_4', labelKey: 'roomSwitch.channels.switch_4' }
+  { key: 'switch_1', label: 'Switch 1' },
+  { key: 'switch_2', label: 'Switch 2' },
+  { key: 'switch_3', label: 'Switch 3' },
+  { key: 'switch_4', label: 'Switch 4' }
 ]
 
 export type { ChannelIcons, ChannelLabels }
@@ -91,10 +91,10 @@ export function RenameChannelsModal({
               required
               control={form.control}
               icon="tabler:tag"
-              label={t(channel.labelKey)}
+              label={channel.label}
               name={channel.key}
               namespace={false}
-              placeholder={t(channel.labelKey)}
+              placeholder={channel.label}
             />
             <IconField
               required

@@ -1,8 +1,8 @@
 import { useModuleTranslation } from '@lifeforge/localization'
 import { OptionsColumn, Switch, surface } from '@lifeforge/ui'
 
-import type { ControlAction } from '@/providers/PurifierProvider'
-import { usePurifier } from '@/providers/PurifierProvider'
+import type { ControlAction } from '@/pages/Purifier/contexts/PurifierProvider'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
 
 export function ToggleControl({
   labelKey,

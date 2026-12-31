@@ -12,9 +12,9 @@ import {
 } from '@lifeforge/ui'
 
 import { forgeAPI } from '@/manifest'
-import { PurifierProvider } from '@/providers/PurifierProvider'
-import { AirQualityMetricsSection } from '@/sections/AirQualityMetricsSection'
-import { AirQualitySection } from '@/sections/AirQualitySection'
+import { PurifierProvider } from '@/pages/Purifier/contexts/PurifierProvider'
+import { AirQualityMetricsSection } from '@/pages/Purifier/sections/AirQualityMetricsSection'
+import { AirQualitySection } from '@/pages/Purifier/sections/AirQualitySection'
 
 const MODULE_ROUTE = '/melvinchia3636___home_assistant'
 

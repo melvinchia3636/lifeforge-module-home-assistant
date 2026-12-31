@@ -1,7 +1,7 @@
 import { useModuleTranslation } from '@lifeforge/localization'
 import { OptionsColumn, Switch, surface } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
 
 export function PowerSection() {
   const { t } = useModuleTranslation()

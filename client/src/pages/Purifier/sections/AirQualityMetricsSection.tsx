@@ -3,8 +3,8 @@ import { Fragment } from 'react'
 import { useModuleTranslation } from '@lifeforge/localization'
 import { Box, Flex, Text } from '@lifeforge/ui'
 
-import { usePurifier } from '@/providers/PurifierProvider'
-import { formatNumber } from '@/utils/format'
+import { usePurifier } from '@/pages/Purifier/contexts/PurifierProvider'
+import { formatNumber } from '@/pages/Purifier/utils/format'
 
 export function AirQualityMetricsSection({
   compact = false

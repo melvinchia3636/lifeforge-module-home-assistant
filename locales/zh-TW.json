@@ -97,15 +97,6 @@
     "on": "開啟",
     "off": "關閉"
   },
-  "roomSwitch": {
-    "channels": {
-      "switch_1": "開關 1",
-      "switch_2": "開關 2",
-      "switch_3": "開關 3",
-      "switch_4": "開關 4"
-    },
-    "backlight": "背光"
-  },
   "widgets": {
     "homeAssistantPurifier": {
       "title": "空氣淨化器",

@@ -97,15 +97,6 @@
     "on": "Hidup",
     "off": "Mati"
   },
-  "roomSwitch": {
-    "channels": {
-      "switch_1": "Suis 1",
-      "switch_2": "Suis 2",
-      "switch_3": "Suis 3",
-      "switch_4": "Suis 4"
-    },
-    "backlight": "Lampu latar"
-  },
   "widgets": {
     "homeAssistantPurifier": {
       "title": "Penulen Udara",

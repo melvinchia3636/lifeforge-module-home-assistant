@@ -10,10 +10,12 @@ const { forgeAPI, ...manifest } = createForgeModule<Contract>({
     { label: 'Room Switch', icon: 'tabler:power', path: 'room-switch' }
   ],
   routes: {
-    '/': lazy(() => import('@')),
+    '/': lazy(() => import('@/pages/Purifier')),
     '/room-switch': lazy(() => import('@/pages/RoomSwitch'))
   },
-  widgets: [() => import('@/widgets/Purifier')]
+  widgets: [
+    () => import('@/pages/Purifier/widgets/Purifier')
+  ]
 })
 
 export default manifest

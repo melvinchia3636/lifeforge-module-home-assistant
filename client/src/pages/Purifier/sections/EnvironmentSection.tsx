@@ -30,7 +30,7 @@ import {
 } from '@lifeforge/ui'
 
 import { forgeAPI } from '@/manifest'
-import { formatNumber } from '@/utils/format'
+import { formatNumber } from '@/pages/Purifier/utils/format'
 
 type Range = '6h' | '24h' | '7d'
 type History = InferOutput<typeof forgeAPI.history.get>
