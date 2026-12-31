@@ -1,6 +1,6 @@
 {
   "title": "Home Assistant",
-  "description": "监控和控制你的 Home Assistant 设备。"
+  "description": "监控和控制你的 Home Assistant 设备。",
   "subsections": {
     "airPurifier": {
       "title": "空气净化器",
