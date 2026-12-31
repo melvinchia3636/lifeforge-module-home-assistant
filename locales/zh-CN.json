@@ -105,6 +105,14 @@
         "title": "尚未配置",
         "description": "打开 Home Assistant 连接你的净化器。"
       }
+    },
+    "homeAssistantRoomSwitch": {
+      "title": "房间开关",
+      "description": "控制你的房间开关通道。",
+      "empty": {
+        "title": "尚未配置",
+        "description": "打开 Home Assistant 连接你的房间开关。"
+      }
     }
   }
 }

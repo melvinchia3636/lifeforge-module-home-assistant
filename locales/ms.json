@@ -105,6 +105,14 @@
         "title": "Belum dikonfigurasi",
         "description": "Buka Home Assistant untuk menyambung penulen anda."
       }
+    },
+    "homeAssistantRoomSwitch": {
+      "title": "Suis Bilik",
+      "description": "Kawal saluran suis bilik anda.",
+      "empty": {
+        "title": "Belum dikonfigurasi",
+        "description": "Buka Home Assistant untuk menyambung suis bilik anda."
+      }
     }
   }
 }

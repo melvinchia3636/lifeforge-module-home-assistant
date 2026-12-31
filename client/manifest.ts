@@ -14,7 +14,8 @@ const { forgeAPI, ...manifest } = createForgeModule<Contract>({
     '/room-switch': lazy(() => import('@/pages/RoomSwitch'))
   },
   widgets: [
-    () => import('@/pages/Purifier/widgets/Purifier')
+    () => import('@/pages/Purifier/widgets/Purifier'),
+    () => import('@/pages/RoomSwitch/widgets/RoomSwitch')
   ]
 })
 

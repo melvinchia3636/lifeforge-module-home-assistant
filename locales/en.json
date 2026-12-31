@@ -105,6 +105,14 @@
         "title": "Not configured",
         "description": "Open Home Assistant to connect your purifier."
       }
+    },
+    "homeAssistantRoomSwitch": {
+      "title": "Room Switch",
+      "description": "Control your room switch channels.",
+      "empty": {
+        "title": "Not configured",
+        "description": "Open Home Assistant to connect your room switch."
+      }
     }
   }
 }
