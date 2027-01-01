@@ -113,6 +113,7 @@ function resolveService(
 export const call = forge
   .mutation({
     description: 'Call a whitelisted Home Assistant purifier action',
+    lockExempt: true,
     input: {
       body: z.object({
         action: z.enum(CONTROL_ACTIONS),

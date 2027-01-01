@@ -49,6 +49,7 @@ const statsDto = z.object({
 export const get = forge
   .query({
     description: 'Get the current state of the Home Assistant air purifier',
+    lockExempt: true,
     output: {
       OK: statsDto
     }

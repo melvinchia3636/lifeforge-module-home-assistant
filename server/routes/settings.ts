@@ -16,6 +16,7 @@ const settingsDto = createSelectSchema(homeAssistantSettings)
 export const get = forge
   .query({
     description: 'Get the Home Assistant connection settings',
+    lockExempt: true,
     output: {
       OK: z.object({ settings: settingsDto.nullable() })
     }

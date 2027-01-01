@@ -92,6 +92,7 @@ function readRegistryIcons(
 export const get = forge
   .query({
     description: 'Get the current state of the Home Assistant room switch',
+    lockExempt: true,
     output: {
       OK: roomSwitchDto
     }
@@ -163,6 +164,7 @@ export const get = forge
 export const control = forge
   .mutation({
     description: 'Control a channel on the Home Assistant room switch',
+    lockExempt: true,
     input: {
       body: z.object({
         channel: z.enum(ROOM_SWITCH_CONTROL_CHANNELS),
